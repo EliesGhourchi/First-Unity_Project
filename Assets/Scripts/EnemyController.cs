@@ -8,7 +8,14 @@ public class EnemyController : MonoBehaviour
 
     private NavMeshAgent agent; // référence vers le NavMeshAgent du cube
 
-
+    public void Immobilize()
+    {
+                    agent.speed=0.5f;
+    }
+    public void SetTarget(Transform newTarget)
+    {
+        target=newTarget;
+    }
  
     void Start()
     {
@@ -25,10 +32,6 @@ public class EnemyController : MonoBehaviour
         if (target && agent.isOnNavMesh)
         {
             agent.SetDestination(target.position); //cible le joueur a chaque frame
-        }
-        if (hp <= 0)
-        {
-            Destroy(gameObject);
         }
     }
 }

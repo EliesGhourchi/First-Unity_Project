@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private int WeaponDamage = 25; 
     [Header("Camera")] [SerializeField] private Camera cam;
     [Header("Movement")]
     [SerializeField] private float camSensitivity;
@@ -13,6 +14,7 @@ public class PlayerController : MonoBehaviour
     [Header("Inputs")]
     [SerializeField] private InputActionReference zqsd;
     [SerializeField] private InputActionReference mouseMovement;
+    [SerializeField] private InputActionReference ability;
     [SerializeField] private InputActionReference fire;
     [SerializeField] private InputActionReference jump;
     
@@ -48,9 +50,30 @@ public class PlayerController : MonoBehaviour
             fire.action.performed += FirePressed;
             fire.action.Enable();
         }
+                if (ability)
+        {
+            ability.action.performed += AbilityPressed;
+            ability.action.Enable();
+        }
 
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
+    }
+
+        private void AbilityPressed(InputAction.CallbackContext obj)
+    {
+        RaycastHit hit;
+        Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2.0f, Screen.height / 2.0f, 0));
+
+        if (Physics.Raycast(ray, out hit))
+        {
+            Transform objectHit = hit.transform;
+            EnemyController enemy = objectHit.GetComponent<EnemyController>();
+            if (enemy != null)
+            {
+                enemy.Immobilize();
+            }
+        }
     }
 
     private void FirePressed(InputAction.CallbackContext obj)
@@ -61,6 +84,11 @@ public class PlayerController : MonoBehaviour
         if (Physics.Raycast(ray, out hit))
         {
             Transform objectHit = hit.transform;
+            Health enemy = objectHit.GetComponent<Health>();
+            if (enemy != null)
+            {
+                enemy.TakeDamage(WeaponDamage);
+            }
         }
     }
 
