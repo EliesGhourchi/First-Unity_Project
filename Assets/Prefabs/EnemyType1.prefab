@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3770789275885059949}
   - component: {fileID: 3152807725022370689}
   - component: {fileID: -6527078375038205138}
+  - component: {fileID: 1895499590979601025}
   m_Layer: 0
   m_Name: EnemyType1
   m_TagString: Untagged
@@ -151,6 +152,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   target: {fileID: 0}
+  slowSpeed: 0.5
+  slowDuration: 3
 --- !u!114 &-6527078375038205138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,6 +168,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   HPmax: 100
   Hp: 0
+--- !u!114 &1895499590979601025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7393514183445763192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac0ad99098f729459f0d48a192daf0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVisuals
+  walkClip: {fileID: -5599002979973759676, guid: b89cabbcf089b0640b9c0fe890588cad, type: 3}
+  slowedAnimSpeed: 0.3
+  baseTexture: {fileID: 2800000, guid: e0c69d290184a9146bd92298ebaa39f9, type: 3}
+  hitColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  slowColor: {r: 0.45, g: 0.7, b: 1, a: 1}
+  hitFlashDuration: 0.12
 --- !u!1001 &9192599753830233101
 PrefabInstance:
   m_ObjectHideFlags: 0

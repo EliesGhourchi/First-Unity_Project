@@ -62,13 +62,36 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    void OnDisable()
+    {
+        // chaque += doit avoir son -= : sinon le tir reste abonné plusieurs fois
+        if (fire)
+        {
+            fire.action.performed -= FirePressed;
+        }
+        if (ability)
+        {
+            ability.action.performed -= AbilityPressed;
+        }
+    }
+
+    // point de départ visuel des traînées de tir (un peu en bas à droite de la caméra)
+    private Vector3 MuzzlePosition()
+    {
+        return cam.transform.position + cam.transform.right * 0.25f - cam.transform.up * 0.2f + cam.transform.forward * 0.3f;
+    }
+
         private void AbilityPressed(InputAction.CallbackContext obj)
     {
         RaycastHit hit;
         Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2.0f, Screen.height / 2.0f, 0));
 
+        Color abilityColor = new Color(0.3f, 0.7f, 1f);
+        Vector3 end = ray.origin + ray.direction * (range / 2);
         if (Physics.Raycast(ray, out hit,range/2))
         {
+            end = hit.point;
+            HitEffects.Burst(hit.point, hit.normal, abilityColor, 20, 3f, 0.1f);
             Transform objectHit = hit.transform;
             EnemyController enemy = objectHit.GetComponent<EnemyController>();
             if (enemy != null)
@@ -76,6 +99,7 @@ public class PlayerController : MonoBehaviour
                 enemy.Immobilize();
             }
         }
+        HitEffects.Tracer(MuzzlePosition(), end, abilityColor, 0.12f);
     }
 
     private void FirePressed(InputAction.CallbackContext obj)
@@ -83,8 +107,12 @@ public class PlayerController : MonoBehaviour
         RaycastHit hit;
         Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2.0f, Screen.height / 2.0f, 0));
 
+        Color shotColor = new Color(1f, 0.85f, 0.3f);
+        Vector3 end = ray.origin + ray.direction * range;
         if (Physics.Raycast(ray, out hit,range))
         {
+            end = hit.point;
+            HitEffects.Burst(hit.point, hit.normal, shotColor);
             Transform objectHit = hit.transform;
             Health enemy = objectHit.GetComponent<Health>();
             if (enemy != null)
@@ -92,6 +120,7 @@ public class PlayerController : MonoBehaviour
                 enemy.TakeDamage(WeaponDamage);
             }
         }
+        HitEffects.Tracer(MuzzlePosition(), end, shotColor);
     }
 
     // Update is called once per frame
