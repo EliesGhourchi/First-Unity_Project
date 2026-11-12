@@ -7,12 +7,13 @@ public class Health : MonoBehaviour
     [SerializeField] private int Hp;
     public void TakeDamage(int amount)
     {
+         if (Hp <= 0)
+        {return;}
         Hp-=amount;
         if (Hp <= 0)
         {
             Destroy(gameObject);
             kill++;
-            return;
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
