@@ -12,6 +12,7 @@ public class Health : MonoBehaviour
         {
             Destroy(gameObject);
             kill++;
+            return;
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created

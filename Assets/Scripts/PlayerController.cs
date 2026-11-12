@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+
     [SerializeField] private int WeaponDamage = 25; 
     [Header("Camera")] [SerializeField] private Camera cam;
     [Header("Movement")]
     [SerializeField] private float camSensitivity;
     [SerializeField] private float moveSensitivity;
     [SerializeField] private float gravity = -9.81f;
+    [SerializeField] private float range = 3;
 
     [Header("Inputs")]
     [SerializeField] private InputActionReference zqsd;
@@ -65,7 +67,7 @@ public class PlayerController : MonoBehaviour
         RaycastHit hit;
         Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2.0f, Screen.height / 2.0f, 0));
 
-        if (Physics.Raycast(ray, out hit))
+        if (Physics.Raycast(ray, out hit,range/2))
         {
             Transform objectHit = hit.transform;
             EnemyController enemy = objectHit.GetComponent<EnemyController>();
@@ -81,7 +83,7 @@ public class PlayerController : MonoBehaviour
         RaycastHit hit;
         Ray ray = cam.ScreenPointToRay(new Vector3(Screen.width / 2.0f, Screen.height / 2.0f, 0));
 
-        if (Physics.Raycast(ray, out hit))
+        if (Physics.Raycast(ray, out hit,range))
         {
             Transform objectHit = hit.transform;
             Health enemy = objectHit.GetComponent<Health>();

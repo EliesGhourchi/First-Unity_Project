@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1058699922920390220}
   - component: {fileID: 3770789275885059949}
   - component: {fileID: 3152807725022370689}
+  - component: {fileID: -6527078375038205138}
   m_Layer: 0
   m_Name: EnemyType1
   m_TagString: Untagged
@@ -113,8 +114,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 2.6603217, z: 1}
+  m_Center: {x: 0, y: 0.83016086, z: 0}
 --- !u!195 &3770789275885059949
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -150,7 +151,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   target: {fileID: 0}
-  hp: 100
+--- !u!114 &-6527078375038205138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7393514183445763192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09b9b3f07a55e4840b2f30b7766184a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  HPmax: 100
+  Hp: 0
 --- !u!1001 &9192599753830233101
 PrefabInstance:
   m_ObjectHideFlags: 0
