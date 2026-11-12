@@ -7,7 +7,7 @@ public class EnemyController : MonoBehaviour
     [Header("Target")] [SerializeField] private Transform target; // cible à suivre (le joueur)
 
     private NavMeshAgent agent; // référence vers le NavMeshAgent du cube
-    [SerializeField] private int hp = 100;
+
 
  
     void Start()
@@ -19,10 +19,6 @@ public class EnemyController : MonoBehaviour
             Debug.LogWarning($"{name} n'est pas posé sur le NavMesh !"); // affiche un avertissement si le cube n'est pas sur la zone bleue
         }
     }
-    public void pd()
-    {
-        hp-=100;
-    }
 
     void Update()
     {
@@ -30,9 +26,9 @@ public class EnemyController : MonoBehaviour
         {
             agent.SetDestination(target.position); //cible le joueur a chaque frame
         }
-        if (0)
+        if (hp <= 0)
         {
-            gameObject.transform.GetComponent.translate.destroy=true;
+            Destroy(gameObject);
         }
     }
 }
