@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 2275475919901063716}
   - component: {fileID: 1509638175201921968}
   - component: {fileID: 4289309445196907576}
+  - component: {fileID: 6910067562259313708}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -164,7 +165,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5294587375881642656}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -616.00543, y: -0.00002, z: -987.89276}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -215,7 +216,7 @@ MonoBehaviour:
   camSensitivity: 10
   moveSensitivity: 5
   gravity: -19.62
-  range: 3
+  range: 50
   zqsd: {fileID: 6310455690023089804, guid: 8ca96a2fd126c8e459295a97b89f8f67, type: 3}
   mouseMovement: {fileID: 187269692042219864, guid: 8ca96a2fd126c8e459295a97b89f8f67, type: 3}
   ability: {fileID: 3334345568784015235, guid: 8ca96a2fd126c8e459295a97b89f8f67, type: 3}
@@ -482,5 +483,24 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2995514632807414035, guid: 7089ba5c6f261374b8e0c51d703bb5c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6910067562259313708}
   m_SourcePrefab: {fileID: 100100000, guid: 7089ba5c6f261374b8e0c51d703bb5c3, type: 3}
+--- !u!114 &6910067562259313708
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5294587375881642656}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d64e88f98f4ab64cb03c1da21baf3ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  HPmax: 100
+  Hp: 0
+  hpText: {fileID: 0}
+  hpBar: {fileID: 0}
