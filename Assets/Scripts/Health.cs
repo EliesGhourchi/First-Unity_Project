@@ -1,10 +1,14 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class Health : MonoBehaviour
 {
     public static int kill = 0;
     [SerializeField] private int HPmax = 100;
     [SerializeField] private int Hp;
+    [SerializeField] private Slider hpBar;
+    public void UpdateHp(){
+        hpBar.value=Hp;
+    }
     public void TakeDamage(int amount)
     {
         if (Hp <= 0)
@@ -12,6 +16,7 @@ public class Health : MonoBehaviour
             return;
         }
         Hp -= amount;
+        UpdateHp();
         if (TryGetComponent(out EnemyVisuals visuals))
         {
             visuals.FlashHit(); // flash rouge
@@ -26,12 +31,10 @@ public class Health : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        hpBar.maxValue=HPmax;
         Hp = HPmax;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
+        UpdateHp();
 
     }
+
 }
