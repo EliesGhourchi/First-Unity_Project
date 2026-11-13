@@ -28,6 +28,9 @@ public class PlayerController : MonoBehaviour
     private float rotationX = 0.0f;
     private bool isGrounded = false;
     private Vector3 velocity = Vector3.zero;
+   
+
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -93,7 +96,7 @@ public class PlayerController : MonoBehaviour
             end = hit.point;
             HitEffects.Burst(hit.point, hit.normal, abilityColor, 20, 3f, 0.1f);
             Transform objectHit = hit.transform;
-            EnemyController enemy = objectHit.GetComponent<EnemyController>();
+            EnemyController enemy = objectHit.GetComponentInParent<EnemyController>();
             if (enemy != null)
             {
                 enemy.Immobilize();
@@ -113,11 +116,18 @@ public class PlayerController : MonoBehaviour
         {
             end = hit.point;
             HitEffects.Burst(hit.point, hit.normal, shotColor);
-            Transform objectHit = hit.transform;
-            Health enemy = objectHit.GetComponent<Health>();
+            Transform objectHit = hit.collider.transform;
+            Health enemy = objectHit.GetComponentInParent<Health>();
+            Hitbox hitbox= objectHit.GetComponent<Hitbox>();
+            float multiplier = 1;
+            if(hitbox !=null){
+                multiplier=hitbox.GetMultiplier();
+            }
             if (enemy != null)
             {
-                enemy.TakeDamage(WeaponDamage);
+                int damage = Mathf.RoundToInt(WeaponDamage*multiplier);
+                Debug.Log(multiplier);
+                enemy.TakeDamage(damage);
             }
         }
         HitEffects.Tracer(MuzzlePosition(), end, shotColor);
