@@ -9,7 +9,11 @@ public class EnemyController : MonoBehaviour
     [Header("Ralentissement")]
     [SerializeField] private float slowSpeed = 0.5f;    // vitesse pendant le ralentissement
     [SerializeField] private float slowDuration = 3f;   // durée du ralentissement en secondes
-
+    [Header("Attaque")]
+    [SerializeField] private float attackRangeMelee = 2f;
+    [SerializeField] private int attackMeleeDamage = 15;
+    [SerializeField] private float attackMeleeCooldown = 1;
+    private float attackTimer=0;
     private NavMeshAgent agent; // référence vers le NavMeshAgent du cube
     private EnemyVisuals visuals;
     private float normalSpeed;
@@ -46,6 +50,25 @@ public class EnemyController : MonoBehaviour
 
     void Update()
     {
+        if (target != null)
+        {
+            if(Vector3.Distance(transform.position,target.position) <= attackRangeMelee)
+            {
+                attackTimer+=Time.deltaTime;
+                if(attackTimer >= attackMeleeCooldown)
+                {
+                    PlayerHealth player = target.GetComponent<PlayerHealth>();
+                    if (target.GetComponent<PlayerHealth>() != null)
+                    {
+                        
+                        player.TakeDamage(attackMeleeDamage);
+                        attackTimer =0f;
+                    }
+                }
+
+            }
+        }
+
         if (slowTimer > 0f)
         {
             slowTimer -= Time.deltaTime;
