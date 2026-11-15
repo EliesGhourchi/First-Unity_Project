@@ -116,11 +116,23 @@ public class EnemyVisuals : MonoBehaviour
         graph.Play();
     }
 
-    // Racine du modèle 3D : l'enfant direct de l'ennemi qui contient le maillage animé
+    // Racine du modèle 3D : l'enfant direct de l'ennemi qui contient le maillage.
+    // Marche pour un modèle skinné (astronaute) comme pour un modèle en pièces séparées (Kenney).
     private Transform FindModelRoot()
     {
-        SkinnedMeshRenderer skin = GetComponentInChildren<SkinnedMeshRenderer>(true);
-        Transform current = skin != null ? skin.transform : null;
+        Renderer mesh = GetComponentInChildren<SkinnedMeshRenderer>(true);
+        if (mesh == null)
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.transform != transform) // on ignore le cube invisible de la racine
+                {
+                    mesh = r;
+                    break;
+                }
+            }
+        }
+        Transform current = mesh != null ? mesh.transform : null;
         while (current != null && current.parent != transform)
         {
             current = current.parent;
@@ -175,7 +187,8 @@ public class EnemyVisuals : MonoBehaviour
         }
         foreach (Object asset in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path))
         {
-            if (asset is AnimationClip clip && !clip.name.StartsWith("__preview__") && clip.name.EndsWith("|Walk"))
+            if (asset is AnimationClip clip && !clip.name.StartsWith("__preview__")
+                && (clip.name.EndsWith("|Walk") || clip.name.ToLower() == "walk"))
             {
                 walkClip = clip;
                 break;
