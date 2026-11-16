@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6405852172178608128}
   - component: {fileID: 9152123501045228746}
   - component: {fileID: 5242605818013132239}
-  - component: {fileID: -301214636363471093}
+  - component: {fileID: 3243827691630541926}
   m_Layer: 0
   m_Name: pretree_palmDetailedTall
   m_TagString: Untagged
@@ -112,8 +112,8 @@ LODGroup:
     - renderer: {fileID: 9152123501045228746}
   m_Enabled: 1
   m_GlobalIlluminationLOD: 0
---- !u!64 &-301214636363471093
-MeshCollider:
+--- !u!65 &3243827691630541926
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -130,7 +130,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2416960664732255938, guid: 56f6251f88b274b45b2d30b296777ea7, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.1694289, y: 1.2476128, z: 0.20486365}
+  m_Center: {x: 0.000000014901161, y: 0.6238064, z: 0.017717361}
