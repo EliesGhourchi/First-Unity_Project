@@ -15,6 +15,12 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float attackMeleeCooldown = 1;
     [SerializeField] private bool targetsAltar;
     private float attackTimer=0;
+
+    // --- Chemin (waypoints) : partie codée avec l'aide de l'IA ---
+    [Header("Chemin")]
+    [SerializeField] private float waypointReachDistance = 1.5f; // distance à partir de laquelle un point est considéré comme atteint
+    private Transform[] waypoints;   // points du chemin à suivre, dans l'ordre (donnés par le spawner)
+    private int waypointIndex = 0;   // numéro du prochain point à atteindre
     private NavMeshAgent agent; // référence vers le NavMeshAgent du cube
     private EnemyVisuals visuals;
     private float normalSpeed;
@@ -43,6 +49,13 @@ public class EnemyController : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         target=newTarget;
+    }
+
+    // Donne à l'ennemi le chemin à suivre avant d'aller vers sa cible (null = pas de chemin)
+    public void SetWaypoints(Transform[] newWaypoints)
+    {
+        waypoints = newWaypoints;
+        waypointIndex = 0;
     }
  
     void Start()
@@ -87,7 +100,26 @@ public class EnemyController : MonoBehaviour
             }
         }
 
-        if (target && agent.isOnNavMesh)
+        if (!agent.isOnNavMesh)
+        {
+            return;
+        }
+
+        // Tant qu'il reste des points sur le chemin, on va au prochain point
+        if (waypoints != null && waypointIndex < waypoints.Length)
+        {
+            Transform next = waypoints[waypointIndex];
+            agent.SetDestination(next.position);
+
+            // Distance à plat (sans la hauteur) : un point posé un peu au-dessus du sol compte quand même
+            Vector3 diff = next.position - transform.position;
+            diff.y = 0f;
+            if (diff.magnitude <= waypointReachDistance)
+            {
+                waypointIndex++; // point atteint : on passe au suivant
+            }
+        }
+        else if (target)
         {
             agent.SetDestination(target.position); //cible le joueur a chaque frame
         }
