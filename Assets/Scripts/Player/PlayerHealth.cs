@@ -25,8 +25,13 @@ public class PlayerHealth : MonoBehaviour
         }
     }
     public void UpdateHp(){
+
         hpBar.value=Hp;
-        hpText.text=Mathf.Max(Hp, 0) + " / " + HPmax;
+        if(hpText != null)
+        {
+            hpText.text=Mathf.Max(Hp, 0) + " / " + HPmax;
+        }
+
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
