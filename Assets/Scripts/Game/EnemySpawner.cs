@@ -7,6 +7,7 @@ public class EnemySpawner : MonoBehaviour
     public GameObject enemy;
     public Transform Player;
     public Transform SpawnPoint;
+    public Transform altar;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -26,7 +27,15 @@ public class EnemySpawner : MonoBehaviour
         {
             GameObject copie = Instantiate(enemy, SpawnPoint.position, Quaternion.identity);
             EnemyController controller = copie.GetComponent<EnemyController>();
-            controller.SetTarget(Player);
+            if (controller.TargetsAltar())
+            {
+                controller.SetTarget(altar);
+            }
+            else
+            {
+                controller.SetTarget(Player);
+            }
+
             timer = 0;
         }
 

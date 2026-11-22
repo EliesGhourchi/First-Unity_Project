@@ -450,9 +450,10 @@ MonoBehaviour:
   target: {fileID: 0}
   slowSpeed: 0.5
   slowDuration: 3
-  attackRangeMelee: 2
+  attackRangeMelee: 3
   attackMeleeDamage: 15
   attackMeleeCooldown: 1
+  targetsAltar: 1
 --- !u!114 &-6527078375038205138
 MonoBehaviour:
   m_ObjectHideFlags: 0

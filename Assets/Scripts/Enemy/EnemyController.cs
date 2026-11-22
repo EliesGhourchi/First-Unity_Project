@@ -13,12 +13,17 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float attackRangeMelee = 2f;
     [SerializeField] private int attackMeleeDamage = 15;
     [SerializeField] private float attackMeleeCooldown = 1;
+    [SerializeField] private bool targetsAltar;
     private float attackTimer=0;
     private NavMeshAgent agent; // référence vers le NavMeshAgent du cube
     private EnemyVisuals visuals;
     private float normalSpeed;
     private float slowTimer = 0f;
 
+    public bool TargetsAltar()
+    {
+        return targetsAltar;
+    }
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
