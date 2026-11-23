@@ -5,6 +5,7 @@ public class VictoryManager : MonoBehaviour
     [SerializeField] float bossTime = 10f;
     [SerializeField] EnemySpawner spawner;
     [SerializeField] GameObject draculaPrefab;
+    [SerializeField] private GameObject victoryPanel;
     private float timer;
     private GameObject boss;
     private bool bossSpawned;
@@ -25,7 +26,7 @@ public class VictoryManager : MonoBehaviour
         }
         if(bossSpawned && boss == null)
         {
-            Debug.Log("Victoire !");
+            victoryPanel.SetActive(true);
             Time.timeScale = 0;
             enabled = false;
         }
