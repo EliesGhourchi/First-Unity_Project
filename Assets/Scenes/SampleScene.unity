@@ -6705,27 +6705,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c39d8ac15498d04b8c0cbebbaca6fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AugmentUI
-  augments:
-  - titre: AttackDamage
-    description: +10%
-    type: 0
-    valeur: 10
-  - titre: Move Speed
-    description: +5%
-    type: 1
-    valeur: 5
-  - titre: Regeneration
-    description: +1/s
-    type: 3
-    valeur: 1
-  - titre: Max Health
-    description: +5%
-    type: 2
-    valeur: 5
-  - titre: HealAltar
-    description: +30hp Altar
-    type: 4
-    valeur: 30
   panel: {fileID: 207706519}
   cards:
   - {fileID: 1658361887}
