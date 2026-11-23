@@ -29,14 +29,14 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded = false;
     private Vector3 velocity = Vector3.zero;
    
-   public float AddDamage(float percent)
+   public void AddDamage(float percent)
     {
-        return Mathf.RoundToInt(WeaponDamage * (1.0f+percent));
+        WeaponDamage = Mathf.RoundToInt(WeaponDamage * (1.0f+percent/100f));
     }
 
-    public float AddSpeed(float percent)
+    public void AddSpeed(float percent)
     {
-        return moveSensitivity * (1.0f+percent);
+        moveSensitivity = moveSensitivity * (1.0f+percent/100f);
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

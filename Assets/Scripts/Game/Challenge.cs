@@ -20,6 +20,6 @@ public class Challenge : MonoBehaviour
             score+=1;
             objectif+=3;
         }
-        affichage.text = "Score : " + score + " | Objectif : " + objectif + " | Kills : " + Health.kill;
+        affichage.text = "Score : " + score + " | Objectif : " + objectif + " | Kills : " + Health.kill + " | Next Augment : " ;
     }
 }
