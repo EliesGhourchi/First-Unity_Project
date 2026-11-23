@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference ability;
     [SerializeField] private InputActionReference fire;
     [SerializeField] private InputActionReference jump;
+    [SerializeField] private float jumpHeight = 1.2f;
     
     [Header("GroundCheck")]
     [SerializeField] private float groundCheckDistance;
@@ -143,8 +144,9 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        isGrounded = Physics.CheckSphere(transform.position, groundCheckDistance, groundCheckMask);
-
+        
+        isGrounded =  controller.isGrounded;
+        if(jump.action.WasPressedThisFrame() && isGrounded){velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);}
         if (isGrounded && velocity.y < 0)
         {
             velocity.y = -2f;
