@@ -8,8 +8,28 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private TMP_Text hpText;
     [SerializeField] private Slider hpBar;
     [SerializeField] private GameObject gameOverPanel;
-    public void TakeDamage(int amount)
+    [SerializeField] private float regenDelay = 4.0f;
+    [SerializeField] private int regenAmount = 1;
+    private float timeSinceLastHit = 0.0f;
+    private float regenTimer = 0.0f;
+    public void AddMaxHp(float percent)
     {
+        HPmax = Mathf.RoundToInt(HPmax * (1f + percent / 100f));
+        hpBar.maxValue = HPmax;
+        UpdateHp();
+    }
+    public void Heal(int value)
+    {
+        Hp = Mathf.Min(Hp + value, HPmax);
+        UpdateHp();
+    }
+    public void AddRegen(int amount)
+    {
+        regenAmount+=amount;
+    }
+        public void TakeDamage(int amount)
+    {
+        timeSinceLastHit = 0.0f;
         if (Hp <= 0)
         {
             return;
@@ -25,7 +45,6 @@ public class PlayerHealth : MonoBehaviour
         }
     }
     public void UpdateHp(){
-
         hpBar.value=Hp;
         if(hpText != null)
         {
@@ -40,4 +59,17 @@ public class PlayerHealth : MonoBehaviour
         Hp = HPmax;
         UpdateHp();
     }   
+    void Update()
+    {
+        timeSinceLastHit +=Time.deltaTime;
+        if (timeSinceLastHit >= regenDelay && Hp<HPmax && Hp > 0)
+        {
+            regenTimer+= Time.deltaTime;
+            if(regenTimer>= 1.0f)
+            {
+                Heal(regenAmount);
+                regenTimer =0.0f;
+            }
+        }
+    }
 }
