@@ -2,8 +2,13 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    private float timer=0;
-    private float cooldown = 3;
+    [SerializeField] private float maxCooldown = 5f;
+    [SerializeField] private float minCooldown = 0.5f;
+    private float timer=0f;
+    private float cooldown;
+
+    private float acceleration=0.05f;
+    private float minimumCooldown=0.5f;
     public GameObject enemy;
     public Transform Player;
     public Transform SpawnPoint;
@@ -17,7 +22,7 @@ public class EnemySpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+            cooldown = Random.Range(minCooldown, maxCooldown);
     }
 
     // Update is called once per frame
@@ -30,6 +35,9 @@ public class EnemySpawner : MonoBehaviour
         }
         if (timer >= cooldown)
         {
+            maxCooldown = Mathf.Max(minimumCooldown, maxCooldown - acceleration);
+            minCooldown = Mathf.Max(minimumCooldown, minCooldown - acceleration);
+            cooldown = Random.Range(minCooldown, maxCooldown);  
             Vector3 spawnPosition = SpawnPoint != null ? SpawnPoint.position : transform.position;
             Transform[] waypoints = null;
             if (chemins != null && chemins.childCount > 0)
