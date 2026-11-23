@@ -453,6 +453,8 @@ MonoBehaviour:
   attackRangeMelee: 2
   attackMeleeDamage: 15
   attackMeleeCooldown: 1
+  targetsAltar: 0
+  waypointReachDistance: 1.5
 --- !u!114 &-6527078375038205138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -481,6 +483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyVisuals
   walkClip: {fileID: -3419257869308726280, guid: 08a14204ee9bdf7439e5109892fa525b, type: 3}
+  attackClip: {fileID: -2493277499941417448, guid: 08a14204ee9bdf7439e5109892fa525b, type: 3}
   slowedAnimSpeed: 0.3
   baseTexture: {fileID: 0}
   hitColor: {r: 1, g: 0.3, b: 0.3, a: 1}

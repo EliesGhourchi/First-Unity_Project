@@ -9,6 +9,8 @@ public class EnemyVisuals : MonoBehaviour
     [Header("Animation")]
     [Tooltip("Clip joué en boucle. Rempli automatiquement avec le clip 'Walk' du modèle quand on ajoute le composant.")]
     [SerializeField] private AnimationClip walkClip;
+    [Tooltip("Clip joué en boucle quand l'ennemi attaque (ex. 'attack-melee-right'). Optionnel.")]
+    [SerializeField] private AnimationClip attackClip;
     [SerializeField] private float slowedAnimSpeed = 0.3f;
 
     [Header("Couleurs")]
@@ -26,7 +28,11 @@ public class EnemyVisuals : MonoBehaviour
     private Renderer[] renderers;
     private MaterialPropertyBlock block;
     private PlayableGraph graph;
-    private AnimationClipPlayable clipPlayable;
+    private AnimationClipPlayable clipPlayable;   // marche
+    private AnimationClipPlayable attackPlayable; // attaque
+    private AnimationMixerPlayable mixer;         // mélange marche / attaque (poids 0 ou 1)
+    private bool attacking;
+    private double attackSpeed = 1.0;             // vitesse de l'animation d'attaque pour qu'un coup dure le cooldown
     private bool slowed;
     private float flashTimer;
 
@@ -41,14 +47,8 @@ public class EnemyVisuals : MonoBehaviour
     void Update()
     {
         // Boucle manuelle : on revient au début quand le clip est fini
-        if (clipPlayable.IsValid() && walkClip != null && walkClip.length > 0f)
-        {
-            double time = clipPlayable.GetTime();
-            if (time >= walkClip.length)
-            {
-                clipPlayable.SetTime(time % walkClip.length);
-            }
-        }
+        LoopClip(clipPlayable, walkClip);
+        LoopClip(attackPlayable, attackClip);
 
         if (flashTimer > 0f)
         {
@@ -79,11 +79,48 @@ public class EnemyVisuals : MonoBehaviour
     public void SetSlowed(bool value)
     {
         slowed = value;
+        double speed = slowed ? slowedAnimSpeed : 1.0;
         if (clipPlayable.IsValid())
         {
-            clipPlayable.SetSpeed(slowed ? slowedAnimSpeed : 1.0);
+            clipPlayable.SetSpeed(speed);
+        }
+        if (attackPlayable.IsValid())
+        {
+            attackPlayable.SetSpeed(speed * attackSpeed);
         }
         ApplyColor();
+    }
+
+    // À appeler par EnemyController : true quand l'ennemi est à portée et frappe, false quand il repart.
+    // attackDuration = temps entre deux coups (le cooldown) : l'animation est accélérée ou ralentie
+    // pour qu'un coup dure exactement ce temps. Ex. clip de 0,5 s et cooldown de 1 s -> vitesse 0,5.
+    public void SetAttacking(bool value, float attackDuration = 0f)
+    {
+        if (value == attacking || !mixer.IsValid() || !attackPlayable.IsValid())
+        {
+            return;
+        }
+        attacking = value;
+        if (attacking)
+        {
+            attackSpeed = (attackDuration > 0f && attackClip.length > 0f) ? attackClip.length / attackDuration : 1.0;
+            attackPlayable.SetSpeed((slowed ? slowedAnimSpeed : 1.0) * attackSpeed);
+            attackPlayable.SetTime(0); // le coup recommence depuis le début
+        }
+        mixer.SetInputWeight(0, attacking ? 0f : 1f);
+        mixer.SetInputWeight(1, attacking ? 1f : 0f);
+    }
+
+    private static void LoopClip(AnimationClipPlayable playable, AnimationClip clip)
+    {
+        if (playable.IsValid() && clip != null && clip.length > 0f)
+        {
+            double time = playable.GetTime();
+            if (time >= clip.length)
+            {
+                playable.SetTime(time % clip.length);
+            }
+        }
     }
 
     private void StartWalkAnimation()
@@ -112,7 +149,21 @@ public class EnemyVisuals : MonoBehaviour
         graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
         AnimationPlayableOutput output = AnimationPlayableOutput.Create(graph, "Animation", animator);
         clipPlayable = AnimationClipPlayable.Create(graph, walkClip);
-        output.SetSourcePlayable(clipPlayable);
+        if (attackClip != null)
+        {
+            // Mixer à 2 entrées : 0 = marche, 1 = attaque. On passe de l'une à l'autre avec les poids.
+            attackPlayable = AnimationClipPlayable.Create(graph, attackClip);
+            mixer = AnimationMixerPlayable.Create(graph, 2);
+            graph.Connect(clipPlayable, 0, mixer, 0);
+            graph.Connect(attackPlayable, 0, mixer, 1);
+            mixer.SetInputWeight(0, 1f);
+            mixer.SetInputWeight(1, 0f);
+            output.SetSourcePlayable(mixer);
+        }
+        else
+        {
+            output.SetSourcePlayable(clipPlayable);
+        }
         graph.Play();
     }
 
@@ -187,11 +238,17 @@ public class EnemyVisuals : MonoBehaviour
         }
         foreach (Object asset in UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path))
         {
-            if (asset is AnimationClip clip && !clip.name.StartsWith("__preview__")
-                && (clip.name.EndsWith("|Walk") || clip.name.ToLower() == "walk"))
+            if (asset is AnimationClip clip && !clip.name.StartsWith("__preview__"))
             {
-                walkClip = clip;
-                break;
+                string clipName = clip.name.ToLower();
+                if (clipName.EndsWith("|walk") || clipName == "walk")
+                {
+                    walkClip = clip;
+                }
+                else if (clipName == "attack-melee-right")
+                {
+                    attackClip = clip;
+                }
             }
         }
         string texturePath = System.IO.Path.GetDirectoryName(path).Replace('\\', '/') + "/Atlas.png";

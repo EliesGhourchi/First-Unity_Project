@@ -72,11 +72,13 @@ public class EnemyController : MonoBehaviour
         {
             if(Vector3.Distance(transform.position,target.position) <= attackRangeMelee)
             {
+                agent.isStopped=true;
+                if(visuals!=null){visuals.SetAttacking(true,attackMeleeCooldown);}
                 attackTimer+=Time.deltaTime;
                 if(attackTimer >= attackMeleeCooldown)
                 {
                     PlayerHealth player = target.GetComponent<PlayerHealth>();
-                    if (target.GetComponent<PlayerHealth>() != null)
+                    if (player != null)
                     {
                         
                         player.TakeDamage(attackMeleeDamage);
@@ -84,6 +86,12 @@ public class EnemyController : MonoBehaviour
                     }
                 }
 
+            }
+            else
+            {
+                attackTimer = 0f;
+                agent.isStopped=false;
+                if(visuals!=null){visuals.SetAttacking(false,attackMeleeCooldown);}
             }
         }
 
