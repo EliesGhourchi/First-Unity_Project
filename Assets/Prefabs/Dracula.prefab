@@ -721,7 +721,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09b9b3f07a55e4840b2f30b7766184a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  HPmax: 2000
+  HPmax: 600
   Hp: 0
   hpBar: {fileID: 2846903024126645369}
 --- !u!114 &1895499590979601025
