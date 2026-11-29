@@ -724,7 +724,7 @@ GameObject:
   - component: {fileID: 71485184}
   - component: {fileID: 71485183}
   - component: {fileID: 71485182}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -948,6 +948,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 010775524aa64094f94eabbc47106e32, type: 3}
       propertyPath: m_Name
       value: detail-chalice
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 010775524aa64094f94eabbc47106e32, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1265,7 +1269,7 @@ GameObject:
   - component: {fileID: 145115221}
   - component: {fileID: 145115223}
   - component: {fileID: 145115222}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceFlame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1660,6 +1664,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: d3d354acd79e8e0408915e40f83cb41c, type: 3}
       propertyPath: m_Name
       value: altar-wood
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d3d354acd79e8e0408915e40f83cb41c, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2905,7 +2913,7 @@ GameObject:
   - component: {fileID: 345538524}
   - component: {fileID: 345538526}
   - component: {fileID: 345538525}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceFlame (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3051,6 +3059,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1179cb41938bdf246932017eb8f0a2f6, type: 3}
       propertyPath: m_Name
       value: candle (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1179cb41938bdf246932017eb8f0a2f6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3954,7 +3966,7 @@ GameObject:
   - component: {fileID: 448858779}
   - component: {fileID: 448858781}
   - component: {fileID: 448858780}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceFlame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5333,6 +5345,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 7cb7bb917f88e6548969d547ac857de8, type: 3}
       propertyPath: m_Name
       value: crypt
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7cb7bb917f88e6548969d547ac857de8, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7344,7 +7360,7 @@ GameObject:
   - component: {fileID: 704465531}
   - component: {fileID: 704465530}
   - component: {fileID: 704465529}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceLight (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8113,7 +8129,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -316}
-  m_SizeDelta: {x: 800, y: 350}
+  m_SizeDelta: {x: 1000, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &854618810
 MonoBehaviour:
@@ -9776,6 +9792,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: candle
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1179cb41938bdf246932017eb8f0a2f6, type: 3}
+      propertyPath: m_Layer
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -10532,7 +10552,7 @@ GameObject:
   - component: {fileID: 1072434208}
   - component: {fileID: 1072434207}
   - component: {fileID: 1072434206}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceLight (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12398,7 +12418,7 @@ GameObject:
   - component: {fileID: 1263209913}
   - component: {fileID: 1263209915}
   - component: {fileID: 1263209914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceFlame (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13065,7 +13085,7 @@ GameObject:
   - component: {fileID: 1307629762}
   - component: {fileID: 1307629761}
   - component: {fileID: 1307629760}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceLight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16822,7 +16842,7 @@ GameObject:
   - component: {fileID: 1581591158}
   - component: {fileID: 1581591160}
   - component: {fileID: 1581591159}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AmbianceFlame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18103,6 +18123,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 1179cb41938bdf246932017eb8f0a2f6, type: 3}
       propertyPath: m_Name
       value: candle (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 1179cb41938bdf246932017eb8f0a2f6, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22714,6 +22738,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Challenge
   affichage: {fileID: 1404954666}
+  augmentsManager: {fileID: 670842325}
 --- !u!1001 &2123809502
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23064,31 +23089,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -31.799988
+      value: -3.1550083
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.72
+      value: 3.7200003
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 9.620899
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.6752353
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7376025
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -23096,7 +23121,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 95.055
+      value: 180
       objectReference: {fileID: 0}
     - target: {fileID: 2275475919901063716, guid: 3d083df1ba6b40447b2cb35ae722f79b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z

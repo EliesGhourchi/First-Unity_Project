@@ -4,8 +4,9 @@ using TMPro;
 public class Challenge : MonoBehaviour
 {
     [SerializeField] private TMP_Text affichage;
+    [SerializeField] private AugmentsManager augmentsManager;
     private int objectif=3;
-    private int score=0;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -15,11 +16,6 @@ public class Challenge : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Health.kill >= objectif)
-        {
-            score+=1;
-            objectif+=3;
-        }
-        affichage.text = "Score : " + score + " | Objectif : " + objectif + " | Kills : " + Health.kill + " | Next Augment : " ;
+        affichage.text =  " Next Augment in " + (augmentsManager.GetNextAugmentAt() - Health.kill) + " kills | Score : " + augmentsManager.GetScore()    ;
     }
 }

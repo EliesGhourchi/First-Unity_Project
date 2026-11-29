@@ -6,20 +6,29 @@ public class AugmentsManager : MonoBehaviour
     [SerializeField] private PlayerController player;
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerHealth altar;
+    private int score=0;
     public enum AugmentType { Damage, MoveSpeed, MaxHp, Regen, HealAltar}
 
     [System.Serializable]
     public class Augment
     {
-        public string titre;        // "Damage"
-        public string description;  // "+10% attack damage"
-        public AugmentType type;    // quel effet appliquer
-        public float valeur;        // 10
+        public string titre;
+        public string description;
+        public AugmentType type;
+        public float valeur;
     }
 
     [SerializeField] private Augment[] augments;
 
+    public int GetNextAugmentAt()
+    {
+        return nextAugmentAt;
+    }
 
+    public int GetScore()
+    {
+        return score;
+    }
 
     [SerializeField] private int killsPerAugment = 5;
     private int nextAugmentAt;
@@ -39,19 +48,17 @@ public class AugmentsManager : MonoBehaviour
         {
             Time.timeScale = 0;
 
-            // Boucle 1 : le sac contient tous les numéros d'augments : 0, 1, 2, 3, 4
             List<int> sac = new List<int>();
             for (int i = 0; i < augments.Length; i++)
             {
                 sac.Add(i);
             }
 
-            // Boucle 2 : on pioche 3 numéros, en les retirant du sac pour ne jamais tomber 2 fois sur le même
             for (int i = 0; i < 3; i++)
             {
-                int pos = Random.Range(0, sac.Count);   // une position au hasard dans le sac
-                tirage[i] = sac[pos];                   // le numéro d'augment à cette position
-                sac.RemoveAt(pos);                      // on le retire du sac
+                int pos = Random.Range(0, sac.Count);
+                tirage[i] = sac[pos];
+                sac.RemoveAt(pos);
                 titres[i] = augments[tirage[i]].titre;
                 descriptions[i] = augments[tirage[i]].description;
             }
@@ -59,6 +66,7 @@ public class AugmentsManager : MonoBehaviour
             augmentUI.Show(titres, descriptions, ChooseAugment);
             killsPerAugment += Mathf.RoundToInt(killsPerAugment * 0.2f);
             nextAugmentAt += killsPerAugment;
+            score++;
         }
     }
 
